@@ -1,0 +1,16 @@
+.git
+.github
+node_modules
+frontend/node_modules
+frontend/dist
+data
+.env
+.env.*
+frontend/.env*
+**/.npmrc
+tests
+docs
+public
+*.pdf
+flowx-db.json
+**/.DS_Store
