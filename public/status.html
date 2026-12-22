@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service status · FlowX</title>
+<script src="/assets/theme.js"></script>
+<link rel="preload" href="/assets/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/styles/tokens.css">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles/status.css">
+<link rel="stylesheet" href="/assets/styles/motion.css">
+<script type="module" src="/assets/status.js"></script>
+</head>
+<body class="status">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar status-width">
+  <a class="brand-lockup" href="/"><svg viewBox="0 0 36 36" width="22" height="22" aria-hidden="true"></svg>FlowX</a>
+  <span id="context" class="numeric">Public status</span>
+</header>
+<main id="main" class="status-width">
+  <p id="name"></p>
+  <div class="status-summary" role="status">Loading status…</div>
+  <div id="sample-note" class="row" hidden>
+    <p>Sample data from checks of three local pages in this browser. Reloading clears the history.</p>
+  </div>
+  <section aria-labelledby="components">
+    <div class="row section-title">
+      <h2 id="components">Components</h2>
+      <div class="actions" role="group" aria-label="History window" id="windows" hidden>
+        <button type="button" class="numeric" aria-pressed="true">Last 24 checks</button>
+        <button type="button" class="numeric" aria-pressed="false">30 days · UTC</button>
+      </div>
+    </div>
+    <div id="services"></div>
+    <div class="key numeric">
+      <span class="green">UP</span><span class="red">DOWN</span><span class="amber" id="maint" hidden>MAINTENANCE</span><span class="gray">NO DATA</span>
+    </div>
+  </section>
+  <section aria-labelledby="incident-heading">
+    <h2 id="incident-heading" class="section-title">Recent incidents</h2>
+    <div id="incidents"></div>
+  </section>
+</main>
+</body>
+</html>

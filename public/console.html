@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-theme-switchable>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Console · FlowX</title>
+<script src="/assets/theme.js"></script>
+<link rel="preload" href="/assets/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/styles/tokens.css">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles/console.css">
+<link rel="stylesheet" href="/assets/styles/motion.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body class="console">
+<a class="skip" href="#view">Skip to content</a>
+<header class="rail">
+<div class="bar"><a class="brand-lockup" href="/"><svg viewBox="0 0 36 36" width="22" height="22" aria-hidden="true"></svg>FlowX</a><button type="button" id="menu" aria-controls="navigation" aria-expanded="false">Menu</button></div>
+<div id="navigation">
+<div class="identity"><span id="initial" aria-hidden="true"></span><div class="stack"><span class="muted">Workspace</span><strong id="workspace"></strong></div></div>
+<nav class="tabs" aria-label="Workspace">
+<a href="/console"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Monitors</a>
+<a href="/console#incidents"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 9v5m0 2v1"/></svg>Incidents</a>
+<a href="/console#channels"><svg viewBox="0 0 24 24"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20h4"/></svg>Alert channels</a>
+<a href="/console#maintenance"><svg viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 2v6m8-6v6"/></svg>Maintenance</a>
+</nav>
+<a id="public" hidden>Public status <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+<div class="row"><button id="logout" class="quiet">Sign out</button><button type="button" data-theme-toggle class="quiet icon" aria-label="Switch theme">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+<path class="moon" d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button></div>
+</div>
+</header>
+<main>
+<p role="alert" class="error" id="error"></p>
+<p id="message" role="status" aria-live="polite"></p>
+<div id="view" tabindex="-1">Loading workspace…</div>
+</main>
+<dialog aria-labelledby="dialog-title"><form id="editor">
+<div class="dialog-head row"><h2 id="dialog-title"></h2>
+<button type="button" class="quiet icon" id="dismiss" aria-label="Close editor"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6"><path d="m3 3 12 12M3 15 15 3"/></svg></button></div>
+<div id="fields"></div>
+<div class="form-foot"><p class="error" role="alert" id="form-error"></p>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Save</button></div></div>
+</form></dialog>
+</body></html>

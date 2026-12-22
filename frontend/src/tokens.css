@@ -1,0 +1,106 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/serif.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@theme {
+  --color-paper: #F3EFE6;
+  --color-ink: #0E0E0D;
+  --color-vermilion: #C93616;
+  --color-signal: #E04420;
+  --text-display: clamp(4rem, 8.35vw, 8.8rem);
+  --text-chapter: clamp(3rem, 6.2vw, 6.5rem);
+  --text-heading: clamp(2rem, 3.5vw, 4rem);
+  --text-label: 0.6875rem;
+  --ease-precise: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #F3EFE6;
+  --bg-surface: #FAF8F1;
+  --bg-raised: #F8F4EB;
+  --bg-hover: #F6F0E6;
+  --text-primary: #0E0E0D;
+  --text-secondary: #43433F;
+  --text-muted: #605E57;
+  --border-subtle: #C9C5BA;
+  --border-interactive: #79776F;
+  --brand: #C93616;
+  --action-bg: #C93616;
+  --action-fg: #FFFFFF;
+  --action-bg-hover: #A7290F;
+  --focus-ring: #933018;
+  --state-up: #126A49;
+  --state-degraded: #945400;
+  --state-down: #B42318;
+  --state-nodata: #565650;
+  --phase-dns: #464640;
+  --phase-tcp: #353530;
+  --phase-tls: #1B1B18;
+  --phase-wait: #C93616;
+  --phase-download: #51514B;
+}
+
+.surface-dark, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0E0E0D;
+  --bg-surface: #161614;
+  --bg-raised: #1E1E1B;
+  --bg-hover: #262623;
+  --text-primary: #F7F6F0;
+  --text-secondary: #C5C4BB;
+  --text-muted: #A5A39C;
+  --border-subtle: #393934;
+  --border-interactive: #7F7D74;
+  --brand: #E04420;
+  /* Small labels on raised ink need more contrast than large brand graphics. */
+  --action-bg: #FF7654;
+  --action-fg: #0E0E0D;
+  --action-bg-hover: #FF967C;
+  --focus-ring: #FF967C;
+  --state-up: #65D9A2;
+  --state-degraded: #F5B73D;
+  --state-down: #FF7567;
+  --state-nodata: #AEADA4;
+  --phase-dns: #C4C3BA;
+  --phase-tcp: #D5D4CB;
+  --phase-tls: #F7F6F0;
+  --phase-wait: #E04420;
+  --phase-download: #B9B8B0;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--brand);
+  --color-rule: var(--border-subtle);
+  --color-danger: var(--state-down);
+  --color-pass: var(--state-up);
+}
+:root, [data-theme], .surface-dark {
+  --hairline: 1px solid var(--border-subtle);
+  --keyline: 1px solid var(--text-primary);
+  --control-line: 1px solid var(--border-interactive);
+}

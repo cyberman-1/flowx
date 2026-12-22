@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-theme-switchable>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account · FlowX</title>
+<script src="/assets/theme.js"></script>
+<link rel="preload" href="/assets/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/styles/tokens.css">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles/motion.css">
+<script type="module" src="/assets/auth.js"></script>
+</head>
+<body class="account">
+<a class="skip" href="#access">Skip to content</a>
+<main id="access" class="account-box panel">
+<div class="row"><a class="brand-lockup" href="/"><svg viewBox="0 0 36 36" width="22" height="22" aria-hidden="true"></svg>FlowX</a><button type="button" data-theme-toggle class="quiet icon" aria-label="Switch theme">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+<path class="moon" d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button></div>
+<h1>Sign in</h1>
+<p id="intro" class="muted">Access your monitors and incident history.</p>
+<form method="post" novalidate>
+<div id="workspace" hidden><label for="name">Workspace name</label><input id="name" name="workspaceName" maxlength="100" autocomplete="organization"><p class="error" id="name-hint"></p></div>
+<div><label for="email">Email address</label><input required id="email" name="email" type="email" autocomplete="username"><p class="error" id="email-hint"></p></div>
+<div><label for="password">Password</label>
+<div class="password"><input required id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="1024">
+<button type="button" id="show" class="quiet" aria-pressed="false" aria-controls="password">Show</button></div><p class="error" id="password-hint"></p></div>
+<p id="error" class="error" role="alert"></p>
+<button class="primary" type="submit">Sign in</button>
+</form>
+<a id="switch" href="/register">Create an account</a>
+</main></body></html>

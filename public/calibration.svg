@@ -1,0 +1,27 @@
+<svg xmlns="http:&#47;&#47;www.w3.org/2000/svg" viewBox="-320 -320 640 640" fill="none" stroke="#888880">
+  <defs>
+    <g id="registration"><path d="M-6 0H6M0-6V6"/><circle r="12" stroke-width=".6"/></g>
+    <g id="index">
+      <path d="M0-248v24M0-268v-9" stroke-width="2"/>
+      <path d="M-6-258h12l-6 7z" stroke="none" fill="#e04420"/>
+    </g>
+  </defs>
+  <g stroke-width=".7" stroke-opacity=".7">
+    <circle r="216"/><circle r="265"/><circle r="268"/><circle r="300"/>
+    <circle r="183" stroke-dasharray="2 4"/>
+    <path d="M-320 0h640M0-320v640M-270-270l540 540M-270 270l540-540" stroke-dasharray="16 4 2 4"/>
+    <path d="M-191-300v600M191-300v600M-300-191h600M-300 191h600" stroke-opacity=".44"/>
+    <path d="M-124-169v338M124-169v338M-163-112h326M-163 112h326M-163-52h326M-163 52h326"/>
+    <path d="M-186-28-41-221M-125 224 174-175M-193 63-35-148M-187 124 1-126"/>
+  </g>
+  <use href="#registration" x="-191" y="-191"/><use href="#registration" x="191" y="-191"/>
+  <use href="#registration" x="-191" y="191"/><use href="#registration" x="191" y="191"/>
+  <g transform="rotate(-90)">
+    <circle r="240" stroke-width="10" pathLength="360" stroke-dasharray=".18 .82"/>
+    <circle r="237" stroke-width="16" pathLength="360" stroke-dasharray=".35 4.65"/>
+    <circle r="234" stroke-width="24" pathLength="360" stroke-dasharray=".4 14.6"/>
+    <circle r="223" stroke-width="2" pathLength="360" stroke-dasharray="58 2 89 211" stroke="#e04420"/>
+  </g>
+  <use href="#index"/><use href="#index" transform="rotate(90)"/>
+  <use href="#index" transform="rotate(180)"/><use href="#index" transform="rotate(270)"/>
+</svg>

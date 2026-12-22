@@ -1,0 +1,70 @@
+.status { background-image: url("/assets/grain.svg") }
+.status-width { width: min(840px,100% - 48px); margin-inline: auto; overflow-wrap: anywhere }
+.status header { justify-content: space-between; border-bottom: 1px solid var(--border-subtle) }
+.status main { padding-block: clamp(36px,5vw,68px) 84px }
+#context, #name, .status time, .history-labels { color: var(--text-secondary) }
+#context { text-transform: uppercase; letter-spacing: .05em; font-size: .75rem }
+#name {
+  min-height: 1lh;
+  font: 600 .8rem/1.6 var(--font-mono);
+  margin-bottom: 18px;
+}
+#name:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  background: repeating-linear-gradient(112deg,var(--brand) 0 2px,transparent 2px 5px);
+  width: 28px;
+  height: 11px;
+  margin-right: 10px;
+}
+.status-summary { min-height: 94px }
+.status main:has(#services:empty) :is(section,#sample-note) { display: none }
+.status-summary h1 { font-size: clamp(2.35rem,6.2vw,3.8rem) }
+.status-summary .row { justify-content: start; gap: 16px; margin-bottom: 14px }
+.status-summary .badge { font-size: .81rem; padding: 6px 9px; background: var(--bg-surface) }
+.status-summary > .numeric { color: var(--text-secondary) }
+
+#sample-note { padding: 16px 18px; margin-top: 22px; border: 1px solid var(--border-subtle); background: var(--bg-raised) }
+#sample-note p { flex: 1 1 220px; color: var(--text-secondary); font-size: .85rem; max-width: 62ch }
+.status button { padding: 7px 12px; font-size: .8rem }
+#windows { gap: 0 }
+#windows button { border-color: transparent; background: none; border-radius: 0; color: var(--text-secondary) }
+#windows button[aria-pressed=true] { color: var(--text-primary); background: var(--bg-hover) }
+#sample-note button { min-width: 110px }
+.section-title { margin: 38px 0 14px; gap: 14px }
+#services, #incidents { background: var(--bg-surface); box-shadow: 0 2px 0 #25231b06,0 10px 18px -12px #25231b20 }
+.component, .entry, .status .empty { padding: 18px 22px; border: 1px solid var(--border-subtle) }
+.component + .component, .entry + .entry { border-top: 0 }
+.component .strip {
+  height: 34px;
+  margin: 14px 0 9px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.component .unknown { fill: var(--bg-hover); vector-effect: non-scaling-stroke }
+.component rect.inspecting { stroke: var(--text-primary); stroke-width: 2px; stroke-dasharray: none; vector-effect: non-scaling-stroke }
+.component:has(.inspecting) .history-labels > :first-child { font-weight: 650; color: var(--text-primary) }
+.component:focus-within { border-color: var(--border-interactive) }
+.entry .badge { margin-left: auto }
+.component .numeric, .entry time { font-size: .76rem }
+.history-labels strong { margin-left: 6px; color: var(--text-primary) }
+.component time, .entry time { display: block; margin-top: 5px; color: var(--text-muted) }
+.key { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 15px; font-size: .72rem }
+.key span { display: flex; align-items: center; gap: 6px }
+.key span::before { content: ''; height: 10px; width: 6px; background: currentColor }
+.key .gray::before { height: 6px; background: none; border: 1px dashed currentColor }
+.key .amber::before { height: 6px }
+.key .red::before { height: 13px }
+#services:empty + .key, #services:has(.empty) + .key { display: none }
+.status .empty { color: var(--text-secondary); font-size: .88rem }
+@media (max-width: 550px) {
+  .status { background-image: url("/assets/grain.svg") }
+.status-width { width: calc(100% - 32px) }
+  .status-summary .row { gap: 12px }
+  .component, .entry, .status .empty { padding: 16px 14px }
+  .status-summary .numeric, #context { font-size: .74rem }
+  .component .numeric, .entry time { font-size: .72rem }
+  .history-labels { align-items: flex-start; flex-direction: column }
+  .key { gap: 10px 14px }
+  .history-labels { gap: 5px }
+}

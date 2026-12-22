@@ -1,0 +1,158 @@
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --micro: 180ms;
+  --state: 320ms;
+  --panel: 420ms;
+  --reveal: 550ms;
+  --tick: 40ms;
+  --stagger: 60ms;
+}
+
+/* Controls stay in the same box through hover, focus and press. */
+:is(button,.button):not(:disabled,.phase):hover { border-color: var(--text-primary) }
+:is(button,.button):not(:disabled,.phase):active { box-shadow: inset 0 0 0 1px currentColor }
+.arrow { display: inline-block }
+:is(.tabs, .case-tabs, .pills, #windows) > :is(a,button) { position: relative }
+.underline {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--brand);
+  pointer-events: none;
+  transform-origin: left;
+}
+.tabs a[aria-current] { border-left-color: transparent }
+.tabs .underline { left: 10px; right: 10px; bottom: 1px }
+
+@keyframes draw { from { stroke-dashoffset: 100 } to { stroke-dashoffset: 0 } }
+@keyframes fill-track { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes lock-in { from { opacity: 0; transform: translateY(3px) } to { opacity: 1; transform: none } }
+@keyframes rail { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+@keyframes breath { 0%,100% { opacity: 1 } 50% { opacity: .78 } }
+@keyframes enter-band {
+  from { opacity: 0; transform: translateY(14px) }
+  to { opacity: 1; transform: none }
+}
+@keyframes dispatch {
+  from { transform: translateX(0); opacity: 1 }
+  75% { opacity: 1 }
+  to { transform: translateX(370px); opacity: 0 }
+}
+@keyframes pulse {
+  from { stroke-dashoffset: 12; opacity: 0 }
+  8%, 92% { opacity: 1 }
+  to { stroke-dashoffset: -100; opacity: 0 }
+}
+@keyframes roll-in { from { transform: translateY(55%); opacity: 0 } }
+@keyframes roll-out { to { transform: translateY(-55%); opacity: 0 } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrow, #sections a::after { transition: transform var(--micro) var(--ease) }
+  :is(button,.button):is(:hover,:focus-visible) .arrow { transform: translateX(3px) }
+  .try-trace:is(:hover,:focus-visible) .arrow { transform: translateY(-3px) }
+  .intro .sample:is(:hover,:focus-visible) .arrow { transform: translate(2px,-2px) }
+  .heartbeat { animation: breath 2.8s var(--ease) infinite }
+
+  /* CSS transitions reverse cleanly even when Escape interrupts entry. */
+  .drawer[open] {
+    transition: transform var(--panel) var(--ease), opacity var(--state) var(--ease);
+    transform: none;
+    opacity: 1;
+  }
+  @starting-style {
+    .drawer[open] { transform: translateX(24%); opacity: 0 }
+  }
+  .drawer.leaving { transform: translateX(24%); opacity: 0; pointer-events: none; transition-duration: var(--state) }
+  .drawer[open]::backdrop { transition: opacity var(--state) var(--ease) }
+  @starting-style { .drawer[open]::backdrop { opacity: 0 } }
+  .drawer.leaving::backdrop { opacity: 0 }
+  .curve {
+    stroke-dasharray: 100;
+    animation: draw var(--reveal) var(--ease) backwards;
+  }
+  .plot :is(.area,.sample-point,.failure-point) { animation: fade-in var(--micro) var(--ease) var(--state) backwards }
+
+  /* The ladder has a single long beat, when the server owns the request. */
+  .drawing {
+    --setup: calc(var(--state) - var(--stagger));
+    --wait: calc(4 * var(--setup));
+    --sweep: calc(2 * var(--reveal));
+    --release: calc(var(--wait) + var(--sweep));
+  }
+  .drawing .dns { --at: 0ms }
+  .drawing .tcp { --at: var(--setup) }
+  .drawing .tls { --at: calc(2 * var(--setup)) }
+  .drawing .sent { --at: calc(3 * var(--setup)) }
+  .drawing .ttfb { --at: var(--wait) }
+  .drawing .download { --at: calc(var(--release) + var(--micro)) }
+  .drawing .signal {
+    stroke-dasharray: 100;
+    animation: draw var(--state) var(--ease) var(--at) backwards;
+  }
+  .drawing .packet { animation: dispatch var(--state) var(--ease) }
+  .drawing :is(.head,.ms) {
+    animation: fade-in var(--micro) var(--ease) calc(var(--at) + var(--micro)) backwards;
+  }
+  .drawing .wait-space {
+    transform-origin: left;
+    transform-box: fill-box;
+    animation: fill-track var(--sweep) var(--ease) var(--wait) backwards;
+  }
+  .drawing .dwell { animation-duration: var(--sweep) }
+  .drawing .return { animation-delay: calc(var(--release) - var(--state)) }
+  .drawing .ttfb :is(.head,.ms) { animation-delay: calc(var(--release) - var(--micro)) }
+  .drawing :is(.bracket,.share,.fraction) { animation: lock-in var(--micro) var(--ease) var(--release) backwards }
+  .drawing .total { animation: lock-in var(--micro) var(--ease) calc(var(--release) + var(--micro) + var(--state)) backwards }
+
+  /* The waterfall and its counters use the same phase offsets. */
+  :is(.console, .growing) .track .ink {
+    transform-origin: left;
+    transform-box: fill-box;
+    animation: fill-track var(--state) var(--ease) var(--offset,0ms) backwards;
+  }
+  .phase.tcp { --offset: var(--stagger) }
+  .phase.tls { --offset: calc(2 * var(--stagger)) }
+  .phase.ttfb { --offset: calc(3 * var(--stagger)) }
+  .phase.download { --offset: calc(4 * var(--stagger)) }
+  #steps .progress {
+    transform-origin: top;
+    animation: rail var(--panel) var(--ease);
+  }
+  .ticked, [data-stage="compare"] #baseline strong,
+  [data-stage="compare"] #steps [aria-pressed=true] > :last-child {
+    animation: lock-in var(--micro) var(--ease);
+  }
+  .rolling-in { animation: roll-in var(--state) var(--ease) }
+  .rolling-out { animation: roll-out var(--state) var(--ease) forwards }
+
+  .motion-ready .reveal:not(.in-view,:focus-within) > * { opacity: 0 }
+  .motion-ready .reveal.in-view > * {
+    animation: enter-band var(--reveal) var(--ease) backwards;
+  }
+  .motion-ready .reveal.in-view > :nth-child(2) { animation-delay: var(--stagger) }
+  .motion-ready .reveal.in-view > :nth-child(3) { animation-delay: calc(2 * var(--stagger)) }
+  .motion-ready .reveal.in-view > :nth-child(n+4) { animation-delay: calc(3 * var(--stagger)) }
+  .motion-ready .reveal > :focus-within { animation: none }
+  .motion-ready .in-view .pulses use {
+    animation: pulse var(--state) var(--ease) var(--reveal);
+  }
+  .motion-ready .in-view .pulses use:nth-child(2) { animation-delay: calc(var(--reveal) + var(--state)) }
+  .motion-ready .in-view .pulses use:nth-child(3) {
+    animation-duration: calc(2 * var(--reveal));
+    animation-delay: calc(var(--reveal) + 2 * var(--state));
+  }
+  .motion-ready .in-view .pulses use:nth-child(4) {
+    animation-duration: var(--panel);
+    animation-delay: calc(3 * var(--reveal) + 2 * var(--state));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .rolling-out { display: none }
+}

@@ -1,0 +1,80 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/assets/fonts/serif.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #FAF9F5;
+  --bg-surface: #FFFEFB;
+  --bg-raised: #F5F4EF;
+  --bg-hover: #F1F0EA;
+  --text-primary: #161614;
+  --text-secondary: #43433F;
+  --text-muted: #63625C;
+  --border-subtle: #D6D5CC;
+  --border-interactive: #807F77;
+  --brand: #C93616;
+  --action-bg: #C93616;
+  --action-fg: #FFFFFF;
+  --action-bg-hover: #A7290F;
+  --focus-ring: #933018;
+  --state-up: #126A49;
+  --state-degraded: #945400;
+  --state-down: #B42318;
+  --state-nodata: #565650;
+  --phase-dns: #464640;
+  --phase-tcp: #353530;
+  --phase-tls: #1B1B18;
+  --phase-wait: #C93616;
+  --phase-download: #51514B;
+}
+
+.surface-dark, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0E0E0D;
+  --bg-surface: #161614;
+  --bg-raised: #1E1E1B;
+  --bg-hover: #262623;
+  --text-primary: #F7F6F0;
+  --text-secondary: #C5C4BB;
+  --text-muted: #A5A39C;
+  --border-subtle: #393934;
+  --border-interactive: #7F7D74;
+  --brand: #E04420;
+  /* Small labels on raised ink need more contrast than large brand graphics. */
+  --action-bg: #FF7654;
+  --action-fg: #0E0E0D;
+  --action-bg-hover: #FF967C;
+  --focus-ring: #FF967C;
+  --state-up: #65D9A2;
+  --state-degraded: #F5B73D;
+  --state-down: #FF7567;
+  --state-nodata: #AEADA4;
+  --phase-dns: #C4C3BA;
+  --phase-tcp: #D5D4CB;
+  --phase-tls: #F7F6F0;
+  --phase-wait: #E04420;
+  --phase-download: #B9B8B0;
+}
