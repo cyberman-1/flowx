@@ -1,3 +1,4 @@
+app = "flowx-monitor-joel"
 primary_region = "iad"
 
 [build]

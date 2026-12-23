@@ -3,7 +3,7 @@
 I built FlowX to check whether an API still works, even when it takes several requests to find out.<br>
 When a check slows down, I can see how much time went to DNS, connection setup, TLS, the first byte and the download.
 
-[![CI](https://github.com/cyberman-1/flowx/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cyberman-1/flowx/actions/workflows/ci.yml)
+[![CI](https://github.com/cyberman-1/flowx/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cyberman-1/flowx/actions/workflows/ci.yml) · **[Live app](https://flowx-monitor-joel.fly.dev)**
 
 ![FlowX overview with monitor health, uptime and recent runs](docs/screenshots/overview.png)
 
